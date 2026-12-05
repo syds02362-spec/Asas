@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الحسابات والبطاقات | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link active">🪪 إدارة الحسابات والبطاقات</a>
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 class="page-title">إدارة الحسابات والبطاقات</h1>
+            <div class="page-subtitle">فصل تام بين حالة الحساب (الدخول للنظام) وحالة البطاقة الإلكترونية (استحقاق الوجبة)</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="alert alert-info">
+          <span>ℹ️</span>
+          <div>
+            <strong>قاعدة الفصل:</strong> إيقاف الحساب يمنع المستفيد من تسجيل الدخول نهائياً، بينما حجب البطاقة يسمح له بالدخول لمتابعة حسابه دون القدرة على طلب الوجبة بنفسه أو رفع الحجب، ويبقى للمدير فقط صلاحية الصرف له استثنائياً أو رفع الحجب.
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="filter-controls">
+              <div class="search-input-wrap">
+                <span class="search-input-icon">🔍</span>
+                <input type="search" id="accSearchInput" class="form-control" placeholder="ابحث باسم المستفيد أو رقمه التعريفي...">
+              </div>
+              <select id="accStatusFilter" class="form-select">
+                <option value="all">كل الحالات</option>
+                <option value="all_active">حساب نشط وبطاقة نشطة</option>
+                <option value="acc_suspended">الحسابات المتوقفة فقط</option>
+                <option value="card_blocked">البطاقات المحجوبة فقط</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الرقم التعريفي</th>
+                  <th>المستفيد</th>
+                  <th>حالة الحساب</th>
+                  <th>حالة البطاقة الإلكترونية</th>
+                  <th>إجراءات التحكم</th>
+                </tr>
+              </thead>
+              <tbody id="accountsCardsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initAccountsCards();
+  </script>
+</body>
+</html>
+

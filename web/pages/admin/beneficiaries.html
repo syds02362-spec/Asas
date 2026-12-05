@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المستفيدين | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link active">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 class="page-title">إدارة المستفيدين</h1>
+            <div class="page-subtitle">عرض وبحث بيانات المستفيدين واستيراد كشوف Excel ومطابقة التسجيل</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="openExcelModalBtn" class="btn btn-purple btn-sm">📥 استيراد من Excel</button>
+          <a href="beneficiary-form.html" class="btn btn-primary btn-sm">➕ إضافة مستفيد</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="card">
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="filter-controls">
+              <div class="search-input-wrap">
+                <span class="search-input-icon">🔍</span>
+                <input type="search" id="benSearchInput" class="form-control" placeholder="ابحث بالاسم، الرقم التعريفي، الهوية أو الجوال...">
+              </div>
+              <select id="benRegFilter" class="form-select">
+                <option value="all">جميع حالات المطابقة</option>
+                <option value="registered">مسجل ومطابق</option>
+                <option value="pending">معتمد في Excel (بانتظار التسجيل)</option>
+              </select>
+            </div>
+            <span id="benTotalCount" class="badge badge-navy">0 مستفيد</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الرقم التعريفي</th>
+                  <th>اسم المستفيد</th>
+                  <th>رقم الهوية</th>
+                  <th>الغرفة / الجناح</th>
+                  <th>حالة التسجيل والمطابقة</th>
+                  <th>الحساب</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="beneficiariesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- نافذة عرض تفاصيل المستفيد -->
+  <div id="viewBenModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">بيانات المستفيد التفصيلية</h3>
+        <button type="button" class="modal-close" onclick="AsasUI.closeModal('viewBenModal')">×</button>
+      </div>
+      <div class="modal-body" id="viewBenModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="AsasUI.closeModal('viewBenModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة استيراد Excel -->
+  <div id="excelImportModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">استيراد بيانات المستفيدين من ملف Excel</h3>
+        <button type="button" class="modal-close" onclick="AsasUI.closeModal('excelImportModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info" style="margin-bottom:16px;font-size:0.85rem;">
+          تُستخدم هذه البيانات المعتمدة لمطابقة المستفيدين عند تسجيل حساباتهم لأول مرة. الأعمدة المطلوبة في CSV/Excel: الرقم التعريفي، الاسم، رقم الهوية، الجوال، الغرفة، الجامعة.
+        </div>
+        <div class="form-group">
+          <label for="excelFileInput" class="form-label">اختر ملف (CSV / Excel Export)</label>
+          <input type="file" id="excelFileInput" class="form-control" accept=".csv,.txt">
+        </div>
+        <div style="border-top:1px dashed var(--color-border-strong);padding-top:14px;margin-top:14px;">
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">أو قم بمحاكاة استيراد كشف جاهز مباشرة:</div>
+          <button type="button" id="importSampleExcelBtn" class="btn btn-purple btn-sm">استيراد كشف Excel تجريبي (مستفيدين جدد)</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="AsasUI.closeModal('excelImportModal')">إلغاء</button>
+        <button type="button" id="processExcelFileBtn" class="btn btn-primary">استيراد الملف المحدد</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initBeneficiaries();
+  </script>
+</body>
+</html>
+

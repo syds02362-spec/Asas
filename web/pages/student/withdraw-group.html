@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السحب الجماعي للوجبات | بوابة المستفيد - سكن أساس</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <div class="mobile-brand">
+          <img src="../../assets/images/asas-logo-white.svg" alt="سكن أساس">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mobile-role-pill">السحب الجماعي</span>
+          <button type="button" id="logoutBtn" class="mobile-logout-btn">خروج</button>
+        </div>
+      </div>
+      <div class="mobile-user-summary">
+        <div>
+          <div class="mobile-user-name" id="studentHeaderName">...</div>
+          <div class="mobile-user-meta" id="studentHeaderMeta">...</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <div class="alert alert-info" style="font-size:0.83rem;">
+        <span>👥</span>
+        <div>
+          <strong>السحب الجماعي:</strong> امسح رموز QR الشخصية لزملائك من هواتفهم (دون حد أقصى)، ثم امسح <strong>QR المطبخ الثابت</strong> لإتمام السحب لك ولزملائك بشكل مستقل لكل مستفيد.
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <div class="form-group">
+          <label for="grpMealSelect" class="form-label">الوجبة المراد سحبها للمجموعة</label>
+          <select id="grpMealSelect" class="form-select"></select>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:700;color:var(--color-navy);cursor:pointer;">
+          <input type="checkbox" id="grpIncludeSelfCheck" checked>
+          تضمين وجبتي الشخصية (<span id="grpSelfNameLabel"></span>) ضمن السحب الجماعي
+        </label>
+      </div>
+
+      <!-- المرحلة 1: مسح رموز QR الشخصية للزملاء -->
+      <section class="scanner-viewport">
+        <div class="scanner-frame" style="width:180px;height:180px;">
+          <video id="grpScannerVideo" class="scanner-video" playsinline></video>
+          <div class="scanner-laser"></div>
+          <span style="font-size:0.78rem;color:rgba(255,255,255,0.72);text-align:center;padding:10px;">
+            المرحلة 1: امسح رموز QR الشخصية للزملاء من هواتفهم
+          </span>
+        </div>
+        <button type="button" id="grpCamBtn" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">
+          تشغيل كاميرا الهاتف للمسح
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="form-group">
+          <label for="grpPeerQrInput" class="form-label">رمز QR الشخصي للزميل</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="grpPeerQrInput" class="form-control mono" placeholder="ASAS-BEN|20261002|...">
+            <button type="button" id="grpAddPeerBtn" class="btn btn-primary">إضافة</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--color-text-muted);margin-bottom:8px;">
+            محاكاة مسح رموز QR الخاصة بالزملاء:
+          </div>
+          <div id="grpPeerPresets"></div>
+        </div>
+
+        <div class="card-header" style="padding-top:8px;">
+          <h3 class="card-title">قائمة الزملاء الممسوحين</h3>
+          <span id="grpQueueCount" class="badge badge-purple">1 مستفيد</span>
+        </div>
+        <div id="grpQueueList" style="display:grid;gap:8px;"></div>
+      </section>
+
+      <!-- المرحلة 2: مسح QR المطبخ الثابت لإتمام السحب الجماعي -->
+      <section class="card" style="border:2px solid var(--color-navy);">
+        <div class="card-header">
+          <h3 class="card-title">المرحلة 2: مسح QR المطبخ الثابت لإتمام السحب</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div id="grpKitchenQrPreview" style="border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:5px;background:#fff;flex-shrink:0;"></div>
+          <div style="font-size:0.82rem;color:var(--color-text-secondary);">
+            <div>بعد جمع الزملاء، امسح رمز QR الثابت الموجود في المطبخ لتسجيل العمليات.</div>
+            <button type="button" id="grpSimKitchenBtn" class="btn btn-sm btn-outline" style="margin-top:8px;">محاكاة مسح QR المطبخ الثابت</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="grpKitchenQrInput" class="form-label">رمز QR المطبخ الثابت</label>
+          <input type="text" id="grpKitchenQrInput" class="form-control mono" placeholder="ASAS-KITCHEN-FIXED-01">
+        </div>
+        <button type="button" id="grpSubmitBtn" class="btn btn-purple btn-lg btn-block">تحقق وإتمام السحب الجماعي</button>
+      </section>
+
+      <!-- نتيجة السحب الجماعي -->
+      <div id="grpResultCard" style="display:none;gap:12px;"></div>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="التنقل للمستفيد">
+      <a href="dashboard.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="card.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+        <span>البطاقة QR</span>
+      </a>
+      <a href="meals.html" class="mobile-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        <span>الوجبات</span>
+      </a>
+      <a href="history.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>السجل</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/student.js"></script>
+  <script>
+    AsasStudentPages.initWithdrawGroup();
+  </script>
+</body>
+</html>

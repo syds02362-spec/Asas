@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة عمليات الصرف | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link active">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 class="page-title">إدارة عمليات الصرف</h1>
+            <div class="page-subtitle">مراجعة كافة عمليات الصرف والصرف اليدوي الاستثنائي نيابة عن المستفيد</div>
+          </div>
+        </div>
+        <button type="button" id="openManualDisburseBtn" class="btn btn-purple btn-sm">➕ صرف وجبة نيابة عن مستفيد</button>
+      </header>
+
+      <main class="admin-content">
+        <section class="card">
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="filter-controls">
+              <div class="search-input-wrap">
+                <span class="search-input-icon">🔍</span>
+                <input type="search" id="dispSearchInput" class="form-control" placeholder="ابحث برقم العملية أو اسم المستفيد...">
+              </div>
+              <select id="dispMealFilter" class="form-select">
+                <option value="all">جميع الوجبات</option>
+                <option value="breakfast">الإفطار</option>
+                <option value="lunch">الغداء</option>
+                <option value="dinner">العشاء</option>
+              </select>
+              <select id="dispMethodFilter" class="form-select">
+                <option value="all">كل الطرق</option>
+                <option value="individual">صرف فردي (QR)</option>
+                <option value="group">صرف جماعي (QR)</option>
+                <option value="admin_manual">صرف يدوي (المدير)</option>
+              </select>
+              <input type="date" id="dispDateFilter" class="form-control">
+            </div>
+            <span id="dispCountBadge" class="badge badge-navy">0 عملية</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم العملية</th>
+                  <th>المستفيد</th>
+                  <th>الوجبة</th>
+                  <th>التاريخ والوقت</th>
+                  <th>طريقة الصرف</th>
+                  <th>منفذ العملية</th>
+                  <th>التصنيف</th>
+                </tr>
+              </thead>
+              <tbody id="disbursementsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- نافذة الصرف اليدوي للمدير -->
+  <div id="manualDisburseModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">صرف وجبة نيابة عن المستفيد</h3>
+        <button type="button" class="modal-close" onclick="AsasUI.closeModal('manualDisburseModal')">×</button>
+      </div>
+      <form id="manualDisburseForm">
+        <div class="modal-body">
+          <div class="alert alert-info" style="margin-bottom:14px;font-size:0.84rem;">
+            يمنع النظام تكرار صرف الوجبة نفسها للمستفيد في اليوم نفسه، حتى عند الصرف اليدوي من المدير.
+          </div>
+
+          <div id="manualDisburseAlert" class="alert alert-danger" style="display:none;margin-bottom:14px;"></div>
+
+          <div class="form-group">
+            <label for="manualBenSelect" class="form-label">اختر المستفيد</label>
+            <select id="manualBenSelect" class="form-select" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="manualMealSelect" class="form-label">اختر الوجبة</label>
+            <select id="manualMealSelect" class="form-select" required></select>
+          </div>
+
+          <div style="display:grid;gap:10px;background:var(--color-bg);padding:12px;border-radius:var(--radius-md);">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="allowAfterEndCheck">
+              السماح بالصرف حتى بعد انتهاء / خارج وقت الوجبة
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="allowBlockedCardCheck">
+              الصرف للمستفيد حتى لو كانت بطاقته محجوبة
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="AsasUI.closeModal('manualDisburseModal')">إلغاء</button>
+          <button type="submit" class="btn btn-primary">تأكيد الصرف اليدوي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initDisbursements();
+  </script>
+</body>
+</html>
+

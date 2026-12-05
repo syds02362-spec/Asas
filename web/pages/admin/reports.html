@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link active">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 class="page-title">التقارير</h1>
+            <div class="page-subtitle">تقارير الصرف اليومية، حسب الوجبة، حسب المستفيد، والتقارير الإجمالية</div>
+          </div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;">
+          <button type="button" id="exportExcelBtn" class="btn btn-purple btn-sm">📥 تصدير Excel</button>
+          <button type="button" id="exportPdfBtn" class="btn btn-primary btn-sm">🖨️ تصدير PDF</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="card no-print">
+          <div class="filter-controls">
+            <div class="form-group" style="margin-bottom:0;min-width:210px;">
+              <label for="reportTypeSelect" class="form-label">نوع التقرير</label>
+              <select id="reportTypeSelect" class="form-select">
+                <option value="daily">تقرير الصرف اليومي</option>
+                <option value="by_meal">تقرير حسب نوع الوجبة</option>
+                <option value="by_beneficiary">تقرير حسب المستفيد</option>
+                <option value="summary">التقرير الإجمالي الشامل</option>
+              </select>
+            </div>
+
+            <div id="reportDateWrap" class="form-group" style="margin-bottom:0;">
+              <label for="reportDateInput" class="form-label">التاريخ</label>
+              <input type="date" id="reportDateInput" class="form-control">
+            </div>
+
+            <div id="reportMealWrap" class="form-group" style="margin-bottom:0;display:none;">
+              <label for="reportMealSelect" class="form-label">الوجبة</label>
+              <select id="reportMealSelect" class="form-select">
+                <option value="all">جميع الوجبات</option>
+                <option value="breakfast">الإفطار</option>
+                <option value="lunch">الغداء</option>
+                <option value="dinner">العشاء</option>
+              </select>
+            </div>
+
+            <div id="reportBenWrap" class="form-group" style="margin-bottom:0;display:none;min-width:240px;">
+              <label for="reportBenSelect" class="form-label">المستفيد</label>
+              <select id="reportBenSelect" class="form-select"></select>
+            </div>
+          </div>
+        </section>
+
+        <!-- ملخص أرقام التقرير -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">إجمالي العمليات بالتقرير</div>
+              <div class="kpi-value" id="repTotalOps">0</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">الإفطار</div>
+              <div class="kpi-value" id="repBfOps">0</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">الغداء</div>
+              <div class="kpi-value" id="repLnOps">0</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">العشاء</div>
+              <div class="kpi-value" id="repDnOps">0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr id="reportsTableHead"></tr>
+              </thead>
+              <tbody id="reportsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initReports();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البطاقة الإلكترونية QR | سكن أساس</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <div class="mobile-brand">
+          <img src="../../assets/images/asas-logo-white.svg" alt="سكن أساس">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mobile-role-pill">البطاقة الإلكترونية</span>
+          <button type="button" id="logoutBtn" class="mobile-logout-btn">خروج</button>
+        </div>
+      </div>
+      <div class="mobile-user-summary">
+        <div>
+          <div class="mobile-user-name" id="studentHeaderName">...</div>
+          <div class="mobile-user-meta" id="studentHeaderMeta">...</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <section class="e-card-wrapper">
+        <div class="e-card-head">
+          <div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.72);">بطاقة التغذية الإلكترونية</div>
+            <div style="font-weight:800;font-size:1.05rem;">سكن أساس — مؤسسة أساس للتنمية</div>
+          </div>
+          <span id="cardStatusBadge" class="badge badge-success">نشطة</span>
+        </div>
+
+        <div class="e-card-qr-box">
+          <div id="qrContainer" class="e-card-qr-canvas"></div>
+
+          <div id="qrTimerWrap" class="qr-timer-wrap">
+            <div class="qr-timer-meta">
+              <span>يتجدد رمز QR تلقائياً كل 30 ثانية</span>
+              <span id="qrCountdownText" class="mono" style="color:var(--color-purple);">30 ثانية</span>
+            </div>
+            <div class="qr-timer-bar">
+              <div id="qrProgressFill" class="qr-timer-fill" style="width:100%;"></div>
+            </div>
+          </div>
+
+          <div class="mono" id="qrTokenPreview" style="font-size:0.72rem;color:var(--color-text-muted);word-break:break-all;text-align:center;"></div>
+          <button type="button" id="copyQrTokenBtn" class="btn btn-outline btn-sm btn-block">نسخ رمز QR الحالي للمحاكاة</button>
+        </div>
+
+        <div class="e-card-footer">
+          <div>
+            <div class="e-card-field-label">اسم المستفيد</div>
+            <div class="e-card-field-value" id="cardHolderName">-</div>
+          </div>
+          <div>
+            <div class="e-card-field-label">الرقم التعريفي</div>
+            <div class="e-card-field-value mono" id="cardHolderCode">-</div>
+          </div>
+          <div style="grid-column:span 2;">
+            <div class="e-card-field-label">السكن / الجناح</div>
+            <div class="e-card-field-value" id="cardHolderRoom">-</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="alert alert-info">
+        <span>ℹ️</span>
+        <div style="font-size:0.84rem;">
+          تُستخدم هذه البطاقة الشخصية المتجددة كل 30 ثانية عندما يقوم زميلك بمسح رمزك أثناء عملية <strong>السحب الجماعي</strong> للتحقق من استحقاقك. أما في <strong>السحب الفردي</strong> فتفتح كاميرا هاتفك وتمسح رمز QR الثابت الموجود في المطبخ.
+        </div>
+      </div>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="التنقل للمستفيد">
+      <a href="dashboard.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="card.html" class="mobile-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+        <span>البطاقة QR</span>
+      </a>
+      <a href="meals.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        <span>الوجبات</span>
+      </a>
+      <a href="history.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>السجل</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/student.js"></script>
+  <script>
+    AsasStudentPages.initCardPage();
+  </script>
+</body>
+</html>
+

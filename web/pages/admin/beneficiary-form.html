@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة وتعديل المستفيدين | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link active">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 id="formPageTitle" class="page-title">إضافة مستفيد جديد</h1>
+            <div class="page-subtitle">إدخال أو تحديث بيانات المستفيد في قاعدة بيانات سكن أساس</div>
+          </div>
+        </div>
+        <a href="beneficiaries.html" class="btn btn-outline btn-sm">← العودة لقائمة المستفيدين</a>
+      </header>
+
+      <main class="admin-content">
+        <section class="card" style="max-width:780px;">
+          <form id="beneficiaryForm">
+            <input type="hidden" id="benId">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="benName" class="form-label">الاسم الكامل للمستفيد</label>
+                <input type="text" id="benName" class="form-control" placeholder="الاسم الثلاثي أو الرباعي" required>
+              </div>
+              <div class="form-group">
+                <label for="benCode" class="form-label">الرقم التعريفي</label>
+                <input type="text" id="benCode" class="form-control mono" placeholder="مثال: 20261010" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="benNationalId" class="form-label">رقم الهوية الوطنية</label>
+                <input type="text" id="benNationalId" class="form-control mono" placeholder="10xxxxxxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="benPhone" class="form-label">رقم الجوال</label>
+                <input type="tel" id="benPhone" class="form-control mono" placeholder="055xxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="benRoom" class="form-label">الجناح والغرفة</label>
+                <input type="text" id="benRoom" class="form-control" placeholder="مثال: جناح أ - غرفة 105" required>
+              </div>
+              <div class="form-group">
+                <label for="benUniversity" class="form-label">الجهة التعليمية / التخصص</label>
+                <input type="text" id="benUniversity" class="form-control" placeholder="مثال: جامعة الملك سعود - الهندسة">
+              </div>
+            </div>
+
+            <div id="autoRegisterGroup" class="form-group" style="background:var(--color-bg);padding:12px 14px;border-radius:var(--radius-md);">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:0.9rem;">
+                <input type="checkbox" id="benAutoRegister">
+                تفعيل حساب المستفيد مباشرة بكلمة مرور افتراضية (123) دون انتظار التسجيل الذاتي
+              </label>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
+              <a href="beneficiaries.html" class="btn btn-outline">إلغاء</a>
+              <button type="submit" class="btn btn-primary">حفظ بيانات المستفيد</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initBeneficiaryForm();
+  </script>
+</body>
+</html>
+

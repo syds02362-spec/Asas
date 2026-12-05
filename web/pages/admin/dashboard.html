@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المدير | سكن أساس</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- القائمة الجانبية بالكحلي الداكن -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link active">📊 لوحة التحكم</a>
+
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link">➕ إضافة مستخدم جديد</a>
+
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 class="page-title">لوحة تحكم المدير</h1>
+            <div class="page-subtitle">ملخص التغذية اليومية ومؤشرات المستفيدين وعمليات الصرف</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" id="resetDemoDataBtn" class="btn btn-outline btn-sm">إعادة ضبط البيانات التجريبية</button>
+          <a href="disbursements.html" class="btn btn-primary btn-sm">إدارة عمليات الصرف</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- بطاقات الإحصائيات الرئيسية -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">إجمالي المستفيدين</div>
+              <div class="kpi-value" id="kpiTotalBen">0</div>
+              <div class="kpi-sub">المسجلون والمعتمدون</div>
+            </div>
+            <div class="kpi-icon navy">👥</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">الحسابات النشطة</div>
+              <div class="kpi-value" id="kpiActiveAcc">0</div>
+              <div class="kpi-sub">مسموح لها بالدخول</div>
+            </div>
+            <div class="kpi-icon success">✓</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">الحسابات المتوقفة</div>
+              <div class="kpi-value" id="kpiSuspendedAcc">0</div>
+              <div class="kpi-sub">ممنوعة من تسجيل الدخول</div>
+            </div>
+            <div class="kpi-icon danger">⛔</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">البطاقات المحجوبة</div>
+              <div class="kpi-value" id="kpiBlockedCards">0</div>
+              <div class="kpi-sub">محجوبة من الصرف الذاتي</div>
+            </div>
+            <div class="kpi-icon">🪪</div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">إجمالي الصرف اليوم</div>
+              <div class="kpi-value" id="kpiTodayDisps">0</div>
+              <div class="kpi-sub">عملية صرف مكتملة</div>
+            </div>
+            <div class="kpi-icon navy">🍽️</div>
+          </div>
+        </section>
+
+        <!-- إحصائيات الوجبات الثلاث اليوم -->
+        <section class="meal-stats-row">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">عمليات الإفطار اليوم</div>
+              <div class="kpi-value" id="statBreakfast">0</div>
+            </div>
+            <span class="badge badge-navy">الإفطار</span>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">عمليات الغداء اليوم</div>
+              <div class="kpi-value" id="statLunch">0</div>
+            </div>
+            <span class="badge badge-purple">الغداء</span>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">عمليات العشاء اليوم</div>
+              <div class="kpi-value" id="statDinner">0</div>
+            </div>
+            <span class="badge badge-navy">العشاء</span>
+          </div>
+        </section>
+
+        <!-- الرسوم البيانية -->
+        <section class="dashboard-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">توزيع عمليات الصرف اليوم حسب الوجبة</h2>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="todayMealsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">حركة الصرف خلال آخر 5 أيام</h2>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="weeklyTrendChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ملخص حالة التغذية اليومية -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">ملخص حالة التغذية اليومية</h2>
+            <span class="badge badge-purple">تحديث مباشر</span>
+          </div>
+          <div id="dailyNutritionSummary"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initDashboard();
+  </script>
+</body>
+</html>
+

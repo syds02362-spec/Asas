@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية - المستفيد | سكن أساس</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <div class="mobile-brand">
+          <img src="../../assets/images/asas-logo-white.svg" alt="سكن أساس">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mobile-role-pill">بوابة المستفيد</span>
+          <button type="button" id="logoutBtn" class="mobile-logout-btn">خروج</button>
+        </div>
+      </div>
+      <div class="mobile-user-summary">
+        <div>
+          <div class="mobile-user-name" id="studentHeaderName">...</div>
+          <div class="mobile-user-meta" id="studentHeaderMeta">...</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <!-- تنبيه حجب البطاقة إن وجد -->
+      <div id="blockedCardNotice" class="alert alert-danger" style="display:none;">
+        <span>⛔</span>
+        <div>
+          <strong>بطاقتك الإلكترونية محجوبة</strong>
+          <div style="font-size:0.82rem;margin-top:2px;">لا يمكنك طلب الوجبة بنفسك أو رفع الحجب. يرجى التواصل مع إدارة السكن.</div>
+        </div>
+      </div>
+
+      <!-- ملخص الحالة -->
+      <div class="mini-stats-grid">
+        <div class="mini-stat-box">
+          <div class="mini-stat-label">الرقم التعريفي</div>
+          <div class="mini-stat-value mono" id="studentCodeValue">-</div>
+        </div>
+        <div class="mini-stat-box">
+          <div class="mini-stat-label">حالة الحساب</div>
+          <div id="studentAccountStatus" style="margin-top:4px;">-</div>
+        </div>
+        <div class="mini-stat-box" style="grid-column:span 2;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="mini-stat-label">حالة البطاقة الإلكترونية</div>
+            <div id="studentCardStatus" style="margin-top:2px;">-</div>
+          </div>
+          <a href="card.html" class="btn btn-purple btn-sm">عرض البطاقة QR</a>
+        </div>
+      </div>
+
+      <!-- أزرار سحب الوجبات السريعة -->
+      <div class="cook-action-grid">
+        <a href="withdraw-individual.html" class="cook-big-action primary">
+          <span style="font-size:1.65rem;">📷</span>
+          <span>السحب الفردي</span>
+          <span style="font-size:0.74rem;font-weight:500;opacity:0.84;">امسح QR المطبخ الثابت</span>
+        </a>
+        <a href="withdraw-group.html" class="cook-big-action">
+          <span style="font-size:1.65rem;">👥</span>
+          <span>السحب الجماعي</span>
+          <span style="font-size:0.74rem;font-weight:500;color:var(--color-text-muted);">اسحب لك ولزملائك</span>
+        </a>
+      </div>
+
+      <!-- الوجبات الثلاث اليومية -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">الوجبات اليومية</h2>
+          <a href="meals.html" style="font-size:0.82rem;font-weight:700;color:var(--color-purple);">التفاصيل ←</a>
+        </div>
+        <div id="todayMealsList" style="display:grid;gap:10px;"></div>
+      </section>
+
+      <!-- سجل عمليات الصرف الأخيرة -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">سجل عمليات الصرف الأخيرة</h2>
+          <a href="history.html" style="font-size:0.82rem;font-weight:700;color:var(--color-purple);">السجل الكامل ←</a>
+        </div>
+        <div id="recentDisbursementsList"></div>
+      </section>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="التنقل للمستفيد">
+      <a href="dashboard.html" class="mobile-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="card.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+        <span>البطاقة QR</span>
+      </a>
+      <a href="meals.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        <span>الوجبات</span>
+      </a>
+      <a href="history.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>السجل</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/student.js"></script>
+  <script>
+    AsasStudentPages.initDashboard();
+  </script>
+</body>
+</html>
+

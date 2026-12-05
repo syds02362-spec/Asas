@@ -1,0 +1,60 @@
+/* ==========================================================================
+   نظام سكن أساس - متغيرات الهوية البصرية (Design Tokens)
+   ========================================================================== */
+
+:root {
+  /* ألوان الهوية المعتمدة */
+  --color-navy: #10132F;
+  --color-navy-hover: #191D45;
+  --color-navy-light: #EEF0F8;
+
+  --color-purple: #28132F;
+  --color-purple-hover: #3B1D45;
+  --color-purple-soft: #F3EEF5;
+  --color-purple-accent: #5B2E6B;
+
+  --color-white: #FFFFFF;
+  --color-bg: #F3F4F6;
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+
+  /* النصوص */
+  --color-text-primary: #10132F;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #6B7280;
+
+  /* ألوان الدلالة للنجاح والرفض فقط */
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-success-border: #BBF7D0;
+
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-border: #FECACA;
+
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-border: #FDE68A;
+
+  /* الخطوط */
+  --font-sans: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* الزوايا والظلال */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(16, 19, 47, 0.05);
+  --shadow-sm: 0 2px 8px rgba(16, 19, 47, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 19, 47, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 19, 47, 0.14);
+
+  /* التباعد والأبعاد */
+  --sidebar-width: 270px;
+  --topbar-height: 70px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة وتعديل مستخدم | لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس">
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">نظرة عامة</div>
+        <a href="dashboard.html" class="sidebar-link">📊 لوحة التحكم</a>
+
+        <div class="sidebar-section-label">المستفيدون والصلاحيات</div>
+        <a href="beneficiaries.html" class="sidebar-link">👥 إدارة المستفيدين</a>
+        <a href="beneficiary-form.html" class="sidebar-link">➕ إضافة وتعديل مستفيد</a>
+        <a href="accounts-cards.html" class="sidebar-link">🪪 إدارة الحسابات والبطاقات</a>
+
+        <div class="sidebar-section-label">إدارة المستخدمين</div>
+        <a href="managers.html" class="sidebar-link">👔 المديرون</a>
+        <a href="cooks.html" class="sidebar-link">👨‍🍳 الطباخون</a>
+        <a href="user-form.html" class="sidebar-link active">➕ إضافة مستخدم جديد</a>
+
+        <div class="sidebar-section-label">التغذية والعمليات</div>
+        <a href="meals-schedule.html" class="sidebar-link">🕒 إدارة الوجبات والأوقات</a>
+        <a href="disbursements.html" class="sidebar-link">🧾 إدارة عمليات الصرف</a>
+        <a href="reports.html" class="sidebar-link">📑 التقارير</a>
+        <a href="audit-log.html" class="sidebar-link">🛡️ سجل العمليات</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">م</div>
+          <div>
+            <div id="adminUserName" style="font-size:0.84rem;font-weight:700;">المدير</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.62);">إدارة سكن أساس</div>
+          </div>
+        </div>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">خروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 id="userFormPageTitle" class="page-title">إضافة مستخدم جديد (مدير / طباخ)</h1>
+            <div class="page-subtitle">إنشاء أو تعديل حساب إداري أو حساب مسؤول صرف مع تحديد الصلاحيات والحالة</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="managers.html" class="btn btn-outline btn-sm">قائمة المديرين</a>
+          <a href="cooks.html" class="btn btn-outline btn-sm">قائمة الطباخين</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="dashboard-grid-2" style="align-items:start;">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">بيانات الحساب</h2>
+            </div>
+
+            <div id="staffFormAlert" class="alert alert-danger" style="display:none;margin-bottom:16px;"></div>
+
+            <form id="staffUserForm">
+              <input type="hidden" id="staffId">
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="staffRole" class="form-label">نوع المستخدم (الفئة)</label>
+                  <select id="staffRole" class="form-select" required>
+                    <option value="admin">مدير (صلاحيات إدارية كاملة)</option>
+                    <option value="cook">طباخ (واجهة المطبخ فقط)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="staffStatus" class="form-label">حالة الحساب</label>
+                  <select id="staffStatus" class="form-select" required>
+                    <option value="active">مفعّل (نشط)</option>
+                    <option value="suspended">موقوف (يمنع تسجيل الدخول)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="staffName" class="form-label">الاسم الكامل</label>
+                <input type="text" id="staffName" class="form-control" placeholder="أدخل الاسم الكامل" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="staffUsername" class="form-label">اسم المستخدم</label>
+                  <input type="text" id="staffUsername" class="form-control mono" placeholder="مثال: ahmed_admin" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="staffPhone" class="form-label">رقم الهاتف</label>
+                  <input type="tel" id="staffPhone" class="form-control mono" placeholder="055xxxxxxx" required>
+                </div>
+              </div>
+
+              <div id="passwordEditHint" class="form-hint" style="display:none;margin-bottom:10px;color:var(--color-purple);font-weight:600;">
+                اترك حقلي كلمة المرور فارغين إذا كنت لا ترغب في تغيير كلمة المرور الحالية.
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="staffPassword" class="form-label">كلمة المرور</label>
+                  <input type="password" id="staffPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="staffPasswordConfirm" class="form-label">تأكيد كلمة المرور</label>
+                  <input type="password" id="staffPasswordConfirm" class="form-control" placeholder="••••••••" required>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+                <a href="managers.html" class="btn btn-outline">إلغاء</a>
+                <button type="submit" class="btn btn-primary">حفظ بيانات المستخدم</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- معاينة صلاحيات الدور المحدد -->
+          <section class="card" id="staffRolePermissionsPreview"></section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/admin.js"></script>
+  <script>
+    AsasAdminPages.initUserFormPage();
+  </script>
+</body>
+</html>
+

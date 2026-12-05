@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل حساب المستفيد | سكن أساس</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand-panel">
+      <div class="auth-brand-top">
+        <img src="../../assets/images/asas-logo-white.svg" alt="شعار سكن أساس" class="auth-brand-logo">
+        <h2 class="auth-brand-title">تفعيل حساب المستفيد لأول مرة</h2>
+        <p class="auth-brand-desc">
+          يتم التحقق تلقائياً من بياناتك ومطابقتها مع كشف المستفيدين المعتمد (ملف Excel) المُدخل مسبقاً من إدارة سكن أساس. لا يُسمح بإنشاء حساب لأي شخص غير مدرج في الكشف المعتمد.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">1</div>
+            <div>إدخال الرقم التعريفي أو رقم الهوية ورقم الجوال</div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">2</div>
+            <div>المطابقة الفورية مع بيانات Excel المعتمدة من المدير</div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">3</div>
+            <div>إنشاء كلمة المرور وإصدار البطاقة الإلكترونية تلقائياً</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        مؤسسة أساس للتنمية • بوابة تسجيل المستفيدين
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <img src="../../assets/images/asas-logo.svg" alt="شعار سكن أساس" class="auth-mobile-logo">
+
+        <div class="auth-header">
+          <h1>تسجيل حساب مستفيد جديد</h1>
+          <p>التحقق والمطابقة مع كشف السكن المعتمد</p>
+        </div>
+
+        <div id="registerAlert" class="alert alert-danger" style="display:none;margin-bottom:16px;"></div>
+
+        <!-- الخطوة 1: التحقق مع كشف Excel -->
+        <div id="stepVerify">
+          <form id="verifyExcelForm">
+            <div class="form-group">
+              <label for="regIdentifier" class="form-label">الرقم التعريفي أو رقم الهوية الوطنية</label>
+              <input type="text" id="regIdentifier" class="form-control" placeholder="مثال: 20261006" required>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone" class="form-label">رقم الجوال المسجل لدى الإدارة</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="055xxxxxxx" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">تحقق ومطابقة البيانات</button>
+          </form>
+
+          <div class="demo-accounts-box">
+            <div class="demo-accounts-title">بيانات تجريبية موجودة في كشف Excel ولم تسجل بعد:</div>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" data-fill-unreg data-code="20261006" data-phone="0551234506">محمد الشهري (20261006)</button>
+              <button type="button" class="demo-chip" data-fill-unreg data-code="20261007" data-phone="0551234507">أحمد المطيري (20261007)</button>
+              <button type="button" class="demo-chip" data-fill-unreg data-code="99999999" data-phone="0500000000">بيانات غير معتمدة (اختبار الرفض)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- الخطوة 2: استكمال كلمة المرور -->
+        <div id="stepComplete" style="display:none;">
+          <div id="matchedBeneficiaryInfo" class="match-status-box"></div>
+          <form id="completeRegisterForm">
+            <div class="form-group">
+              <label for="regPassword" class="form-label">تعيين كلمة المرور</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="أدخل كلمة مرور" required>
+            </div>
+            <div class="form-group">
+              <label for="regPasswordConfirm" class="form-label">تأكيد كلمة المرور</label>
+              <input type="password" id="regPasswordConfirm" class="form-control" placeholder="أعد إدخال كلمة المرور" required>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;">
+              <button type="button" id="backToVerifyBtn" class="btn btn-outline">رجوع</button>
+              <button type="submit" class="btn btn-purple">تفعيل الحساب والبطاقة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="auth-footer-links">
+          لديك حساب مفعّل بالفعل؟ <a href="../../index.html">العودة لتسجيل الدخول</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/auth.js"></script>
+  <script>
+    AsasAuthPages.initRegisterPage();
+  </script>
+</body>
+</html>
+

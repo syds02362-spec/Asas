@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شاشة QR المطبخ والسحب الفردي | واجهة الطباخ</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-app.css">
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <div class="mobile-brand">
+          <img src="../../assets/images/asas-logo-white.svg" alt="سكن أساس">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mobile-role-pill">السحب الفردي</span>
+          <button type="button" id="logoutBtn" class="mobile-logout-btn">خروج</button>
+        </div>
+      </div>
+      <div class="mobile-user-summary">
+        <div>
+          <div class="mobile-user-name" id="cookHeaderName">...</div>
+          <div class="mobile-user-meta">رمز QR المطبخ الثابت ومتابعة السحب الفردي للطلاب</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <section class="e-card-wrapper">
+        <div class="e-card-head">
+          <div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.72);">نقطة تسليم الوجبات — المطبخ الرئيسي</div>
+            <div style="font-weight:800;font-size:1.05rem;">رمز QR الثابت للسحب الفردي</div>
+          </div>
+          <span class="badge badge-success">ثابت ومعتمد</span>
+        </div>
+
+        <div class="e-card-qr-box">
+          <div id="kitchenIndividualQrSvg" class="e-card-qr-canvas"></div>
+          <div class="mono" style="font-size:0.85rem;font-weight:800;color:var(--color-navy);">ASAS-KITCHEN-FIXED-01</div>
+          <div style="font-size:0.82rem;color:var(--color-text-secondary);text-align:center;">
+            يقوم الطالب بفتح كاميرا هاتفه ومسح هذا الرمز لإتمام سحب وجبته.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">عمليات السحب الفردي اليوم</h3>
+          <span id="cookIndividualCount" class="badge badge-navy">0 عملية</span>
+        </div>
+        <div id="cookIndividualFeed"></div>
+      </section>
+    </main>
+
+    <nav class="mobile-bottom-nav" aria-label="التنقل للطباخ">
+      <a href="dashboard.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="individual-scan.html" class="mobile-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        <span>السحب الفردي</span>
+      </a>
+      <a href="group-scan.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>السحب الجماعي</span>
+      </a>
+      <a href="meal-receipts.html" class="mobile-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+        <span>استلام الوجبات</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../../assets/js/data/mock-data.js"></script>
+  <script src="../../assets/js/utils/ui.js"></script>
+  <script src="../../assets/js/utils/qr.js"></script>
+  <script src="../../assets/js/services/api-service.js"></script>
+  <script src="../../assets/js/pages/cook.js"></script>
+  <script>
+    AsasCookPages.initIndividualMonitor();
+  </script>
+</body>
+</html>

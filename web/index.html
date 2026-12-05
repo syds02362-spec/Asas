@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | سكن أساس - نظام إدارة التغذية الإلكترونية</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <!-- لوحة الهوية المؤسسية -->
+    <section class="auth-brand-panel">
+      <div class="auth-brand-top">
+        <img src="assets/images/asas-logo-white.svg" alt="شعار سكن أساس - مؤسسة أساس للتنمية" class="auth-brand-logo">
+        <h2 class="auth-brand-title">نظام إدارة التغذية الإلكترونية في سكن أساس</h2>
+        <p class="auth-brand-desc">
+          منصة مؤسسية متكاملة تابعة لمؤسسة أساس للتنمية لتنظيم استحقاقات الوجبات اليومية، ضبط عمليات الصرف عبر البطاقة الإلكترونية ورمز QR المتجدد، ومتابعة التقارير بدقة وموثوقية.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">🪪</div>
+            <div>بطاقة إلكترونية شخصية لكل مستفيد برمز QR يتجدد كل 30 ثانية</div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">⚡</div>
+            <div>صرف فردي وجماعي فوري مع منع تكرار استلام الوجبة في اليوم نفسه</div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon">📊</div>
+            <div>لوحة تحكم إدارية شاملة لإدارة المستفيدين والبطاقات والتقارير</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        مؤسسة أساس للتنمية • نظام سكن أساس للتغذية الإلكترونية © 2026
+      </div>
+    </section>
+
+    <!-- نموذج تسجيل الدخول -->
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <img src="assets/images/asas-logo.svg" alt="شعار سكن أساس" class="auth-mobile-logo">
+
+        <div class="auth-header">
+          <h1>تسجيل الدخول</h1>
+          <p>اختر نوع المستخدم وأدخل بيانات الدخول للمتابعة</p>
+        </div>
+
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" data-role="student">المستفيد</button>
+          <button type="button" class="role-tab" data-role="admin">المدير</button>
+          <button type="button" class="role-tab" data-role="cook">الطباخ</button>
+        </div>
+
+        <div id="loginAlert" class="alert alert-danger" style="display:none;margin-bottom:16px;"></div>
+
+        <form id="loginForm">
+          <input type="hidden" id="loginRole" value="student">
+
+          <div class="form-group">
+            <label for="loginIdentifier" id="identifierLabel" class="form-label">الرقم التعريفي / رقم الهوية / الجوال</label>
+            <input type="text" id="loginIdentifier" class="form-control" placeholder="مثال: 20261001" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">كلمة المرور</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">دخول إلى النظام</button>
+        </form>
+
+        <div id="studentRegisterHint" class="auth-footer-links">
+          مستفيد جديد ومعتمد في كشف السكن؟
+          <a href="pages/auth/register.html">تسجيل حساب لأول مرة</a>
+        </div>
+
+        <!-- حسابات تجريبية جاهزة للمعاينة السريعة -->
+        <div class="demo-accounts-box">
+          <div class="demo-accounts-title">دخول تجريبي سريع لمعاينة واجهات النظام:</div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-demo-role="student" data-demo-id="20261001" data-demo-pass="123">مستفيد نشط (20261001)</button>
+            <button type="button" class="demo-chip" data-demo-role="student" data-demo-id="20261003" data-demo-pass="123">مستفيد بطاقته محجوبة</button>
+            <button type="button" class="demo-chip" data-demo-role="student" data-demo-id="20261004" data-demo-pass="123">مستفيد حسابه متوقف</button>
+            <button type="button" class="demo-chip" data-demo-role="admin" data-demo-id="admin" data-demo-pass="123">لوحة تحكم المدير</button>
+            <button type="button" class="demo-chip" data-demo-role="cook" data-demo-id="cook" data-demo-pass="123">واجهة الطباخ (المطبخ)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data/mock-data.js"></script>
+  <script src="assets/js/utils/ui.js"></script>
+  <script src="assets/js/utils/qr.js"></script>
+  <script src="assets/js/services/api-service.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+  <script>
+    AsasAuthPages.initLoginPage();
+  </script>
+</body>
+</html>
+
